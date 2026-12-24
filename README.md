@@ -1,5 +1,11 @@
 # Obulou Apps
 
+[![Deploy with OpenShip](https://openship.io/deploy.svg)](https://openship.io/deploy?repo=b3duZXIvcmVwbw)
+
+<a href="https://www.aihonestybadge.com" target="_blank" rel="noopener"><img src="https://www.aihonestybadge.com/badges/ai-generated-small.svg" alt="AI Generated" height="20"></a>
+
+> This content has been generated with the assistance of AI. We kindly ask that anyone who feels uncomfortable with AI or its users to please refrain from engaging. Thank you for your understanding.
+
 One installable web app (PWA) that merges five privacy-first utilities behind an app launcher. Built with React + Material UI, with a small FastAPI backend used by one tool only.
 
 Live domain: https://apps.obulou.com
