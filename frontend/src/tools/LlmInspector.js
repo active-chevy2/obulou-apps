@@ -116,6 +116,7 @@ export default function LlmInspector() {
       setTestModel(mapped[0].id);
       setStatus({ type: "success", msg: `${mapped.length} models loaded` });
     } catch (err) {
+      setModels([]);
       const msg = String((err && err.message) || err);
       let hint = "";
       if (/failed to fetch|networkerror|load failed/i.test(msg)) hint = "\n\nHint: Browser request failed. This is usually CORS blocked by the provider, an unreachable local port, or mixed HTTP/HTTPS content. Test with cURL below:";

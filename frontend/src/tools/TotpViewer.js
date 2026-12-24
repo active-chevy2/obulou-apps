@@ -79,7 +79,9 @@ export default function TotpViewer() {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("original");
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const [toast, setToast] = useState("");
+  const [toastMsg, setToastMsg] = useState("");
+  const [toastOpen, setToastOpen] = useState(false);
+  const setToast = (m) => { setToastMsg(m); setToastOpen(true); };
   const nextId = useRef(1);
   const seen = useRef(new Set());
 
@@ -179,6 +181,7 @@ export default function TotpViewer() {
         accent={ACCENT}
         title="Drop your Bitwarden Authenticator export here"
         hint="Unencrypted .json or .csv export (Android). Or click to choose files."
+        onFiles={onFiles}
       >
         <Button variant="outlined" startIcon={<ScienceRounded />} onClick={loadDemo} data-testid="totp-load-demo-button">Load demo vault</Button>
       </Dropzone>
@@ -231,7 +234,7 @@ export default function TotpViewer() {
           <Button color="error" variant="contained" onClick={wipe} data-testid="totp-confirm-clear-button">Clear</Button>
         </DialogActions>
       </Dialog>
-      <Snackbar open={Boolean(toast)} autoHideDuration={1800} onClose={() => setToast("")} message={toast} />
+      <Snackbar open={toastOpen} autoHideDuration={1800} onClose={() => setToastOpen(false)} message={toastMsg} />
     </ToolLayout>
   );
 }

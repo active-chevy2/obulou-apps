@@ -1,0 +1,41 @@
+{
+  "summary": "Full E2E test of Obulou Apps (launcher + 5 tools) and the rel-me backend. Backend: 31/31 pytest passing (health, challenge, captcha check, replay/wrong/honeypot/too-fast/missing-url/tampered token, 10 SSRF vectors including decimal/hex/IPv6/v4-mapped/credentials/ftp, DNS failure->424, mastodon rel=me, PWA assets + manifest). Frontend: launcher tiles, navigation, back button, tool switcher, theme cycle + persistence, unknown route redirect, per-route title/og/canonical, PWA install dialog, TOTP (codes match independent HMAC-SHA1 calc, 6/8/6 digits, search, sort, copy, clear), MutaQR (demo decode, chips, PNG/SVG downloads, EN/BM, settings persisted, no-QR error, unsupported toast), LLM Inspector (mocked API: fetch with /v1 auto-append + Bearer key, filter, category, sort, 4 exports valid, completion tester, error panel with cURL, presets), ExtraChivo (demo, chips, rename, deselect, lightbox, single download, valid ZIP with renamed file, non-MHTML warning, clear all), rel-me UI (wrong captcha -> error + new challenge, example.com warning, mastodon 2 links, SSRF error, clear, empty validation). 390px mobile: no horizontal overflow on any route; light theme readable. One CRITICAL bug found and fixed: TOTP file upload crashed the app.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/check", "issue": "The captcha is consumed before the URL is validated, so a missing or invalid URL still uses up the challenge. The frontend reloads the challenge anyway, so this is only a minor point."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "TotpViewer Dropzone", "issue": "FIXED: the <Dropzone> had no onFiles prop. Any file upload or drop threw 'onFiles is not a function', the Emergent runtime error overlay appeared and no accounts loaded. Added onFiles={onFiles}. After the fix, JSON, CSV, duplicate, encrypted, invalid-JSON and empty-CSV files all behave correctly.", "selector": "[data-testid='totp-file-dropzone-input']", "priority": "CRITICAL (fixed)"},
+      {"component": "MutaQR Snackbar", "issue": "An empty white snackbar shows for a moment while the toast closes, because the message is set to an empty string before the exit transition ends. Keep the last message until the exit finishes.", "selector": "[data-testid='mutaqr-toast']", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "LLM Inspector failed refetch", "issue": "When a fetch to a new base URL fails, the table, exports and tester still show models from the previous endpoint under the error panel. Clear the results on error, or label them as stale.", "affected_selectors": ["llm-error-panel", "llm-model-row-N"]}
+    ],
+    "design_issues": [
+      {"screen": "MutaQR in BM", "issues": ["The hero description, note badge and footer credit stay in English (they come from the ToolLayout/TOOLS config, not i18n). All other strings translate."]},
+      {"screen": "MutaQR SVG export", "issues": ["The SVG download is always the bare QR (41x41 modules) even when the layout is set to DuitNow card, while the PNG is the card. Possibly intended; at least label it."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_relme_api.py", "/app/backend/tests/test_pwa_assets.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Review the TOTP fix in TotpViewer.js (onFiles prop passed to Dropzone).",
+    "Optional: clear stale LLM results when a fetch fails.",
+    "Optional: fix the blank MutaQR snackbar during its exit transition.",
+    "Optional: per-route OG tags are set only client-side. Social crawlers that don't run JS will see the launcher meta for every route; consider prerendering or static per-route HTML if per-tool previews matter."
+  ],
+  "critical_code_review_comments": [
+    "Dropzone silently relies on onFiles being passed; make it a required prop or guard with a no-op default.",
+    "Backend SSRF protection is solid: each redirect hop is re-validated and the connection is pinned to the resolved IP with SNI. With TRUST_PROXY=true the rate-limit key comes from the first X-Forwarded-For value, which a client can spoof unless the ingress overwrites it.",
+    "The SW precaches only '/'; lazy tool chunks are cached only after a page has been visited, so a tool opened offline for the first time will fail to load."
+  ],
+  "updated_files": ["/app/frontend/src/tools/TotpViewer.js", "/app/backend/tests/test_relme_api.py", "/app/backend/tests/test_pwa_assets.py"],
+  "success_rate": {"backend": "100%", "frontend": "95% (1 critical bug fixed during testing; minor issues remain)"},
+  "test_credentials": "No auth. CAPTCHA_SECRET is read from /app/backend/.env by the tests.",
+  "seed_data_creation": "None. Only browser-local test files under /tmp.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run pytest /app/backend/tests/ (rate limit is 30 checks per minute per IP, so avoid running the suite repeatedly back to back). For the rel-me UI captcha, decode the SVG data URI from the rel-me-captcha-image src and join the <text> characters to get the expression. LLM tests use page.route('https://mock.test/**'). Theme key is localStorage obulou_theme_mode; MutaQR keys are mutaqr-locale and mutaqr-settings."
+}

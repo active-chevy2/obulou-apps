@@ -114,7 +114,9 @@ export default function MutaQr() {
   const [items, setItems] = useState([]);
   const [settings, setSettings] = useState(loadSettings);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [toast, setToast] = useState("");
+  const [toastMsg, setToastMsg] = useState("");
+  const [toastOpen, setToastOpen] = useState(false);
+  const setToast = useCallback((m) => { setToastMsg(m); setToastOpen(true); }, []);
   const [tick, setTick] = useState(0);
   const processing = useRef(false);
   const successes = useRef(0);
@@ -181,7 +183,7 @@ export default function MutaQr() {
         processing.current = false;
         setTick((n) => n + 1);
       });
-  }, [items, tick, decodeItem, t]);
+  }, [items, tick, decodeItem, t, setToast]);
 
   const addFiles = useCallback((files) => {
     setItems((prev) => {
@@ -200,7 +202,7 @@ export default function MutaQr() {
       }));
       return [...prev, ...batch];
     });
-  }, [t]);
+  }, [t, setToast]);
 
   useEffect(() => {
     const onPaste = (e) => {
@@ -234,7 +236,7 @@ export default function MutaQr() {
   const done = useMemo(() => items.filter((i) => i.status === "done"), [items]);
   const single = done.length === 1 ? done[0] : null;
   const statusText = (item) => (item.status === "pending" ? t("statusPending") : item.status === "decoding" ? t("statusDecoding") : item.status === "done" ? item.merchant || t("statusDone") : t(item.error || "errNoQr"));
-  const renderError = useCallback(() => setToast(translate(locale, "errRender")), [locale]);
+  const renderError = useCallback(() => setToast(translate(locale, "errRender")), [locale, setToast]);
 
   const pngBlob = (item) => canvasToBlob(renderItem(item.payload, item, settings));
   const onDownload = async (item, index) => {
@@ -407,7 +409,7 @@ export default function MutaQr() {
         </DialogContent>
         <DialogActions><Button onClick={() => setSettingsOpen(false)} data-testid="mutaqr-settings-done">{t("done")}</Button></DialogActions>
       </Dialog>
-      <Snackbar open={Boolean(toast)} autoHideDuration={3000} onClose={() => setToast("")} message={toast} data-testid="mutaqr-toast" />
+      <Snackbar open={toastOpen} autoHideDuration={3000} onClose={() => setToastOpen(false)} message={toastMsg} data-testid="mutaqr-toast" />
     </ToolLayout>
   );
 }

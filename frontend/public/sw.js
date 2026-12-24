@@ -4,11 +4,22 @@ const RUNTIME_CACHE = `${VERSION}-runtime`;
 const SHELL_URLS = ["/", "/manifest.webmanifest", "/favicon.svg", "/pwa-192.png", "/pwa-512.png"];
 const CACHEABLE_CROSS_ORIGIN = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
+async function precacheBuildAssets() {
+  try {
+    const res = await fetch("/asset-manifest.json", { cache: "no-store" });
+    const manifest = await res.json();
+    const urls = Object.values(manifest.files || {}).filter((u) => /\.(js|css)$/.test(u));
+    const cache = await caches.open(RUNTIME_CACHE);
+    await Promise.all(urls.map((u) => cache.add(u).catch(() => {})));
+  } catch (_) {}
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(SHELL_CACHE)
       .then((cache) => cache.addAll(SHELL_URLS))
+      .then(precacheBuildAssets)
       .then(() => self.skipWaiting())
   );
 });
