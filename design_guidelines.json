@@ -1,0 +1,381 @@
+{
+  "project_name": "Obulou Apps",
+  "domain": "https://apps.obulou.com",
+  "app_type": "pwa_utility_suite",
+  "design_archetype": "Swiss High-Contrast meets Functional Precision Tools",
+  "theme_strategy": {
+    "mode": "system_light_dark_toggle",
+    "default_mode": "dark",
+    "storage_key": "obulou_theme_mode",
+    "ui_framework": "Material UI (MUI v5/v6) with @mui/material, @mui/icons-material and Tailwind CSS companion",
+    "principles": [
+      "Tactical minimalism with rich data hierarchy and micro-interactions",
+      "Per-tool identity through high-contrast signature accents while maintaining a unified command-center shell",
+      "Client-side privacy first: zero unnecessary telemetry, instant offline feedback, transparent processing status",
+      "Dense utility UX: responsive keyboard shortcuts, inline copy feedbacks, dropzone states, high-contrast badges"
+    ]
+  },
+  "typography": {
+    "headline_font": "Space Grotesk, Plus Jakarta Sans, sans-serif",
+    "body_font": "Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    "mono_font": "JetBrains Mono, Fira Code, 'Roboto Mono', monospace",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
+    "hierarchy": {
+      "h1_hero": "text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight",
+      "h2_section": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight",
+      "h3_subsection": "text-xl sm:text-2xl font-semibold tracking-tight",
+      "h4_card_title": "text-lg sm:text-xl font-semibold",
+      "body_primary": "text-base leading-relaxed",
+      "body_secondary": "text-sm text-muted-foreground leading-normal",
+      "label_overline": "text-xs font-mono uppercase tracking-[0.2em] font-semibold",
+      "code_snippet": "font-mono text-xs sm:text-sm tracking-wide"
+    }
+  },
+  "colors": {
+    "global_dark": {
+      "background_default": "#0b0f17",
+      "background_paper": "#111827",
+      "background_subtle": "#162032",
+      "background_elevated": "#1f293d",
+      "text_primary": "#f8fafc",
+      "text_secondary": "#94a3b8",
+      "text_muted": "#64748b",
+      "border": "#223249",
+      "divider": "#1e293b",
+      "primary": "#38bdf8",
+      "primary_hover": "#0284c7"
+    },
+    "global_light": {
+      "background_default": "#f8fafc",
+      "background_paper": "#ffffff",
+      "background_subtle": "#f1f5f9",
+      "background_elevated": "#e2e8f0",
+      "text_primary": "#0f172a",
+      "text_secondary": "#475569",
+      "text_muted": "#94a3b8",
+      "border": "#e2e8f0",
+      "divider": "#cbd5e1",
+      "primary": "#0284c7",
+      "primary_hover": "#0369a1"
+    },
+    "tools": {
+      "rel_me_checker": {
+        "id": "rel-me-checker",
+        "route": "/rel-me-checker",
+        "title": "rel=\"me\" Checker",
+        "subtitle": "Fediverse & IndieWeb Profile Verification",
+        "accent": "#8b5cf6",
+        "accent_dark": "#a78bfa",
+        "accent_bg_dark": "rgba(139, 92, 246, 0.12)",
+        "accent_bg_light": "rgba(139, 92, 246, 0.08)",
+        "accent_border": "#7c3aed",
+        "icon": "LinkRounded",
+        "badge": "IndieWeb / Mastodon",
+        "tags": ["IndieWeb", "Mastodon", "Fediverse", "SEO", "Verification"]
+      },
+      "totp_viewer": {
+        "id": "totp",
+        "route": "/totp",
+        "title": "Offline TOTP Viewer",
+        "subtitle": "Bitwarden Export Live Authenticator",
+        "accent": "#10b981",
+        "accent_dark": "#34d399",
+        "accent_bg_dark": "rgba(16, 185, 129, 0.12)",
+        "accent_bg_light": "rgba(16, 185, 129, 0.08)",
+        "accent_border": "#059669",
+        "icon": "ShieldRounded",
+        "badge": "100% Client-Side Airgap",
+        "tags": ["2FA", "Bitwarden", "TOTP", "Privacy", "Offline"]
+      },
+      "mutaqr": {
+        "id": "mutaqr",
+        "route": "/mutaqr",
+        "title": "MutaQR",
+        "subtitle": "DuitNow Malaysian QR Code Upscaler & Generator",
+        "accent": "#f59e0b",
+        "accent_dark": "#fbbf24",
+        "accent_bg_dark": "rgba(245, 158, 11, 0.12)",
+        "accent_bg_light": "rgba(245, 158, 11, 0.08)",
+        "accent_border": "#d97706",
+        "icon": "QrCode2Rounded",
+        "badge": "DuitNow / EMVCo / SVG",
+        "tags": ["DuitNow", "QR Code", "Vector SVG", "Bilingual EN/MY", "Scanner"]
+      },
+      "llm_inspector": {
+        "id": "llm-model-inspector",
+        "route": "/llm-model-inspector",
+        "title": "LLM Model Inspector",
+        "subtitle": "OpenAI-Compatible Endpoint Explorer & Playground",
+        "accent": "#06b6d4",
+        "accent_dark": "#22d3ee",
+        "accent_bg_dark": "rgba(6, 182, 212, 0.12)",
+        "accent_bg_light": "rgba(6, 182, 212, 0.08)",
+        "accent_border": "#0891b2",
+        "icon": "MemoryRounded",
+        "badge": "API Latency & Export",
+        "tags": ["OpenAI", "Ollama", "vLLM", "Models", "Benchmarking"]
+      },
+      "extrachivo": {
+        "id": "extrachivo",
+        "route": "/extrachivo",
+        "title": "ExtraChivo",
+        "subtitle": "MHTML Archive Unpacker & Image Extractor",
+        "accent": "#ec4899",
+        "accent_dark": "#f472b6",
+        "accent_bg_dark": "rgba(236, 72, 153, 0.12)",
+        "accent_bg_light": "rgba(236, 72, 153, 0.08)",
+        "accent_border": "#db2777",
+        "icon": "FolderZipRounded",
+        "badge": "Batch ZIP & Lightbox",
+        "tags": ["MHTML", "Web Archive", "ZIP Export", "Image Ripper", "Extractor"]
+      }
+    }
+  },
+  "mui_theme_specification": {
+    "palette_mode_handling": "Implement MUI ThemeProvider with createTheme(getDesignTokens(mode)). Use CssBaseline.",
+    "shape": {
+      "borderRadius": 10
+    },
+    "components_overrides": {
+      "MuiButton": {
+        "styleOverrides": {
+          "root": "text-transform: none; font-weight: 600; border-radius: 8px; padding: 8px 18px; transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;",
+          "containedPrimary": "box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);"
+        }
+      },
+      "MuiCard": {
+        "styleOverrides": {
+          "root": "background-image: none; border-radius: 12px; border: 1px solid; transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;"
+        }
+      },
+      "MuiPaper": {
+        "styleOverrides": {
+          "root": "background-image: none;"
+        }
+      },
+      "MuiAppBar": {
+        "styleOverrides": {
+          "root": "backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); background-color: var(--header-bg-glass); border-bottom: 1px solid var(--header-border); box-shadow: none;"
+        }
+      },
+      "MuiChip": {
+        "styleOverrides": {
+          "root": "font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; border-radius: 6px;"
+        }
+      },
+      "MuiTextField": {
+        "styleOverrides": {
+          "root": "font-family: inherit;"
+        }
+      }
+    }
+  },
+  "layout_architecture": {
+    "app_shell": {
+      "top_navigation_bar": {
+        "height": "64px",
+        "desktop_view": "Brand logo 'Obulou Apps' with launcher pill, quick tool switch dropdown/tabs, PWA install button (when deferredPrompt exists or guide modal), theme toggle button (Light/Dark/System), and GitHub/About button",
+        "sub_page_view": "Prominent '← Back to Launcher' breadcrumb/button, tool title with icon, tool-specific status badge, and theme toggle",
+        "glassmorphism": "bg-background/85 backdrop-blur-md border-b border-border z-50 sticky top-0"
+      },
+      "footer": {
+        "content": "Obulou Apps (apps.obulou.com) • Zero telemetry, privacy-first client side utilities • Progressive Web App enabled",
+        "quick_links": ["rel=\"me\" Checker", "Offline TOTP", "MutaQR", "LLM Inspector", "ExtraChivo"]
+      }
+    },
+    "app_launcher_home": {
+      "hero_section": {
+        "overline": "OBULOU APPS SUITE • CLIENT UTILITIES",
+        "headline": "Modular, offline-first developer & privacy utilities.",
+        "description": "Five precision tools unified into a single PWA. No server surveillance, zero trackers, snappy client-side execution.",
+        "pwa_badge": "PWA Ready • Works Offline • Local Airgap"
+      },
+      "launcher_grid": {
+        "grid_layout": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 py-8",
+        "tile_anatomy": [
+          "1px solid border matching or tinted with tool accent color",
+          "Tool icon in square rounded container with low-opacity accent background",
+          "Badge indicating unique capability (e.g. 'Airgap', 'EMVCo Vector', 'ZIP Unpack')",
+          "Tool Title and descriptive 2-line summary",
+          "Tag chips at the bottom",
+          "Hover effect: subtle translate-y-1, border glow with tool accent color, arrow icon slide"
+        ],
+        "system_status_bar": "Compact pill metrics showing: Browser Crypto API available, Service Worker active, Local Storage persistence status"
+      }
+    }
+  },
+  "tools_specification": {
+    "tool_1_rel_me_checker": {
+      "route": "/rel-me-checker",
+      "flow": [
+        "1. User enters website URL (e.g. https://mastodon.social/@user or personal blog).",
+        "2. Visual inline SVG Math Captcha (e.g. '7 + 5 = ?') generated client-side with refreshing icon to prevent automated spam.",
+        "3. User clicks 'Inspect rel=\"me\" Links'.",
+        "4. Frontend queries backend endpoint `/api/check-rel-me?url=...` (FastAPI with httpx + BeautifulSoup to fetch and parse <a rel='me'> and <link rel='me'>). If offline or network fails, fallback to realistic mock demonstration mode with clear tag.",
+        "5. Results table / card list showing: Target URL, Element Type (<a> or <link>), Text/Anchor content, Verification Match Status, and 1-click Copy Button.",
+        "6. Explanatory card on how IndieWeb / Mastodon profile verification works and snippet generator for personal sites."
+      ],
+      "test_ids": {
+        "input_url": "rel-me-url-input",
+        "captcha_input": "rel-me-captcha-input",
+        "refresh_captcha": "rel-me-refresh-captcha-button",
+        "submit_btn": "rel-me-submit-button",
+        "results_container": "rel-me-results-list",
+        "copy_btn_prefix": "rel-me-copy-link-"
+      }
+    },
+    "tool_2_offline_totp_viewer": {
+      "route": "/totp",
+      "flow": [
+        "1. Sensitive data banner: '100% In-Memory & Client-Side. Secrets are never transmitted or logged.'",
+        "2. Drag-and-drop dropzone for Bitwarden Authenticator export (.json or .csv), plus 'Load Demo Vault' button for testing without sensitive files.",
+        "3. Real-time TOTP generator using RFC 6238 HMAC-SHA1 calculation updating every second.",
+        "4. Circular progress countdown ring (0-30s) showing remaining validity with color changing from emerald to amber/red under 5 seconds.",
+        "5. Search filter bar (by account name, issuer, username), sort toggle (A-Z, validity time, recently copied).",
+        "6. Individual TOTP code cards: issuer icon/initials, account name, large 6-digit spaced code (e.g. '849 201'), 1-click copy with toast feedback, reveal secret toggle.",
+        "7. 'Wipe Vault' action button with confirmation dialog to instantly clear state."
+      ],
+      "test_ids": {
+        "dropzone": "totp-file-dropzone",
+        "demo_vault_btn": "totp-load-demo-button",
+        "search_input": "totp-search-input",
+        "clear_vault_btn": "totp-clear-vault-button",
+        "code_card_prefix": "totp-code-card-",
+        "copy_code_btn_prefix": "totp-copy-button-"
+      }
+    },
+    "tool_3_mutaqr": {
+      "route": "/mutaqr",
+      "flow": [
+        "1. Language switcher: English (EN) and Bahasa Melayu (MY) toggle.",
+        "2. Input dual mode: Upload image (low-quality camera shot/screenshot) OR Live Camera Scan OR Manual Payload input for testing.",
+        "3. Decodes DuitNow / EMVCo Merchant Presented QR specification (AID, Merchant Name, Acquirer, Merchant Category Code, Currency 458 for MYR, Amount if fixed).",
+        "4. Visual Inspection Panel: displays raw string, parsed EMVCo tags, validation checklist (CRC16 check, DuitNow payload format).",
+        "5. Crisp High-Res Vector Re-generator: renders razor-sharp SVG and high-res PNG (1024x1024 / 2048x2048) with optional DuitNow pink accent border or clean monochrome.",
+        "6. Download buttons: 'Download High-Res PNG' and 'Download Vector SVG'."
+      ],
+      "test_ids": {
+        "lang_switch_en": "mutaqr-lang-en",
+        "lang_switch_my": "mutaqr-lang-my",
+        "upload_input": "mutaqr-file-upload",
+        "camera_toggle": "mutaqr-camera-toggle",
+        "demo_qr_btn": "mutaqr-demo-load-button",
+        "download_png_btn": "mutaqr-download-png-button",
+        "download_svg_btn": "mutaqr-download-svg-button"
+      }
+    },
+    "tool_4_llm_model_inspector": {
+      "route": "/llm-model-inspector",
+      "flow": [
+        "1. Credentials Bar: Base URL (default https://api.openai.com/v1, preset dropdowns for Ollama localhost:11434, OpenRouter, Groq, Together) + API Key password-field with local memory remember toggle.",
+        "2. 'Fetch Models' action button triggering GET /v1/models with latency counter.",
+        "3. Filter & Grouping controls: Filter by family (GPT-4, Claude, Llama, Mistral, DeepSeek, Qwen), Search by model ID, Sort by created date or alphabet.",
+        "4. Model Table / Card grid: Model ID, Owned By, Created Date, Context Length if detected, Copy ID button.",
+        "5. Export Hub: Export list as Markdown (.md), CSV (.csv), JSON (.json), Plain Text (.txt), and 'Print as Document' stylesheet view.",
+        "6. Quick Latency & Completion Tester drawer: send a ping prompt 'Hello, confirm token stream' to measure Time-to-First-Token, Total Latency, and response tokens."
+      ],
+      "test_ids": {
+        "base_url_input": "llm-base-url-input",
+        "api_key_input": "llm-api-key-input",
+        "preset_select": "llm-preset-select",
+        "fetch_models_btn": "llm-fetch-models-button",
+        "model_search_input": "llm-model-search-input",
+        "export_dropdown": "llm-export-dropdown-button",
+        "test_prompt_btn": "llm-test-prompt-button"
+      }
+    },
+    "tool_5_extrachivo": {
+      "route": "/extrachivo",
+      "flow": [
+        "1. File Dropzone: Drag & drop .mht or .mhtml (MIME HTML web archive saved from Chrome/Edge).",
+        "2. Parser Engine: Extracts multipart boundaries, decodes base64 and quoted-printable image parts (image/jpeg, image/png, image/gif, image/webp, image/svg+xml).",
+        "3. Gallery Grid: Display thumbnails with original filename, dimensions, MIME type, and byte size.",
+        "4. Controls & Filters: Search by filename, filter by image format, sort by file size (largest first).",
+        "5. Lightbox Modal: Full-screen zoom inspection of selected extracted image with metadata details.",
+        "6. Download Actions: 1-click single download per image, 'Rename' dialog, and 'Download All as ZIP' (using client-side JSZip packaging)."
+      ],
+      "test_ids": {
+        "dropzone": "extrachivo-file-dropzone",
+        "demo_file_btn": "extrachivo-load-demo-button",
+        "format_filter": "extrachivo-format-filter",
+        "download_all_zip": "extrachivo-download-zip-button",
+        "lightbox_modal": "extrachivo-lightbox-dialog",
+        "image_card_prefix": "extrachivo-image-card-"
+      }
+    }
+  },
+  "opengraph_specification": {
+    "dimensions": "1200x630 px",
+    "base_template": {
+      "background": "#0b0f17",
+      "gradient_radial": "radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.15) 0%, transparent 60%)",
+      "brand_badge": "OBULOU APPS • APPS.OBULOU.COM",
+      "primary_headline": "Precision Offline Developer & Privacy Utilities",
+      "subtext": "rel=\"me\" Checker • Offline TOTP • MutaQR • LLM Inspector • ExtraChivo",
+      "tagline": "PWA Enabled • Zero Tracking • 100% Client-Side Ready"
+    },
+    "dynamic_head_tags": "Use react-helmet-async or custom document head updater to dynamically set og:title, og:description, og:url, and og:image on route changes."
+  },
+  "pwa_specification": {
+    "manifest": {
+      "name": "Obulou Apps",
+      "short_name": "Obulou",
+      "start_url": "/",
+      "display": "standalone",
+      "background_color": "#0b0f17",
+      "theme_color": "#111827",
+      "orientation": "any",
+      "icons": [
+        {
+          "src": "/pwa-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any maskable"
+        },
+        {
+          "src": "/pwa-512.png",
+          "sizes": "512x512",
+          "type": "image/png",
+          "purpose": "any maskable"
+        }
+      ]
+    },
+    "service_worker": "Register standard service worker in src/index.js for offline caching of shell assets, fonts, and tool scripts.",
+    "install_prompt": "Listen to 'beforeinstallprompt' event, expose custom 'Install PWA' button in navbar with prompt() trigger and dialog fallback for iOS Safari (Add to Home Screen instructions)."
+  },
+  "image_urls": [
+    {
+      "category": "hero_preview_mobile_qr",
+      "image_url": "https://images.unsplash.com/photo-1595079676339-1534801ad6cf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzV8MHwxfHNlYXJjaHwxfHx1dGlsaXR5JTIwYXBwJTIwdG9vbHMlMjBzZWN1cml0eSUyMHFyJTIwY29kZXxlbnwwfHx8fDE3OTgwNzkzMTN8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Black Android smartphone displaying clear QR code, used for MutaQR illustration or hero backdrop preview",
+      "suggested_placement": "MutaQR tool hero banner or App Launcher feature spotlight card"
+    },
+    {
+      "category": "security_credential_totp",
+      "image_url": "https://images.unsplash.com/photo-1600147131759-880e94a6185f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzV8MHwxfHNlYXJjaHwzfHx1dGlsaXR5JTIwYXBwJTIwdG9vbHMlMjBzZWN1cml0eSUyMHFyJTIwY29kZXxlbnwwfHx8fDE3OTgwNzkzMTN8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Person holding physical cryptographic security card, representing privacy airgap and TOTP credentials",
+      "suggested_placement": "TOTP tool security guarantee banner or info modal"
+    }
+  ],
+  "instructions_to_main_agent": [
+    "Install required dependencies: yarn add @mui/material @mui/icons-material @emotion/react @emotion/styled jszip qrcode react-qr-code. Use existing lucide-react or @mui/icons-material.",
+    "Configure Material UI ThemeProvider with light/dark theme switch and synchronize with HTML 'dark' class for Tailwind CSS compatibility.",
+    "Keep files as .js / .jsx (Do NOT use TypeScript .tsx as requested in critical rules).",
+    "Ensure every route has proper OpenGraph tags (title, description, image) updated via document.title and meta tags.",
+    "Create a clean backend endpoint in /app/backend/server.py for rel='me' checker: POST or GET /api/check-rel-me?url=... with URL validation, fetching HTML with headers, parsing <a rel='me'> and <link rel='me'> tags, and returning structured JSON.",
+    "Provide high quality demo data / test files for all tools: 'Load Demo Vault' for TOTP, 'Load Sample DuitNow QR' for MutaQR, 'Load Sample MHTML' for ExtraChivo, and 'Inspect Demo IndieWeb Site' for rel='me'.",
+    "All interactive and key informational elements MUST include their specified data-testid attributes.",
+    "Ensure complete responsive design from mobile (360px) to wide desktop (1440px+)."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": {
+    "anti_patterns_to_avoid": [
+      "Do NOT use pure #000000 black or #808080 default gray. Use deeply tinted blue-slate obsidian (#0b0f17 / #111827).",
+      "Do NOT use transparent backgrounds on AppBars, Dropdowns, Dialogs, or Tooltips.",
+      "Do NOT apply transition: all. Specify targeted transition: transform 0.15s ease, opacity 0.2s ease, border-color 0.2s ease.",
+      "Do NOT center align the whole page body or container.",
+      "Do NOT use generic emoji characters for icons; use @mui/icons-material or lucide-react."
+    ],
+    "spacing_and_surfaces": "Use generous padding (p-6, p-8) on tool panels. Use solid 1px borders with subtle hover highlights. Card children must stretch cleanly.",
+    "accessibility": "Contrast ratios must exceed 4.5:1 for body and 3:1 for large headers. Focus rings must be visible with 2px offset."
+  }
+}

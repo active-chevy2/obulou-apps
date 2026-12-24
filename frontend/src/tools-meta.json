@@ -1,0 +1,67 @@
+[
+  {
+    "id": "rel-me-checker",
+    "route": "/rel-me-checker",
+    "title": "rel=\"me\" Checker",
+    "subtitle": "Fediverse & IndieWeb profile verification",
+    "description": "Inspect any public webpage for <a> and <link> elements with rel=\"me\" to verify Mastodon, IndieWeb and Fediverse profile links.",
+    "ogDescription": "Find every rel=\"me\" link on any public page. Verify Mastodon, IndieWeb and Fediverse profile links in one click.",
+    "accent": "#7c3aed",
+    "accentDark": "#a78bfa",
+    "icon": "Link",
+    "badge": "IndieWeb / Mastodon",
+    "tags": ["IndieWeb", "Mastodon", "Fediverse", "Verification"]
+  },
+  {
+    "id": "totp",
+    "route": "/totp",
+    "title": "Offline TOTP Viewer",
+    "subtitle": "Bitwarden Authenticator export, live codes",
+    "description": "Load an unencrypted Bitwarden Authenticator JSON or CSV export and see live 2FA codes. Everything stays in memory in your browser.",
+    "ogDescription": "Live TOTP codes from your Bitwarden Authenticator export. 100% client-side, works offline, secrets never leave your device.",
+    "accent": "#059669",
+    "accentDark": "#34d399",
+    "icon": "Shield",
+    "badge": "100% client-side",
+    "tags": ["2FA", "Bitwarden", "TOTP", "Offline"]
+  },
+  {
+    "id": "mutaqr",
+    "route": "/mutaqr",
+    "title": "MutaQR",
+    "subtitle": "Restore blurry DuitNow QR codes",
+    "description": "Upgrade low-quality DuitNow QR photos into crisp, scannable images, right in your browser. Images are never uploaded.",
+    "ogDescription": "Fix blurry DuitNow QR codes in seconds. Upload, paste or snap a photo and get a sharp QR image. Private, free, in your browser.",
+    "accent": "#d97706",
+    "accentDark": "#fbbf24",
+    "icon": "QrCode2",
+    "badge": "DuitNow / EN + BM",
+    "tags": ["DuitNow", "QR Code", "Bilingual", "Private"]
+  },
+  {
+    "id": "llm-model-inspector",
+    "route": "/llm-model-inspector",
+    "title": "LLM Model Inspector",
+    "subtitle": "OpenAI-compatible endpoint explorer",
+    "description": "List, filter, export and test models from any OpenAI-compatible API. Requests go straight from your browser; keys stay in memory.",
+    "ogDescription": "Explore models on any OpenAI-compatible API: filter, export to Markdown/CSV/JSON, print as a document and test completions.",
+    "accent": "#0891b2",
+    "accentDark": "#22d3ee",
+    "icon": "Memory",
+    "badge": "Latency & export",
+    "tags": ["OpenAI", "Ollama", "OpenRouter", "Export"]
+  },
+  {
+    "id": "extrachivo",
+    "route": "/extrachivo",
+    "title": "ExtraChivo",
+    "subtitle": "MHTML archive image extractor",
+    "description": "Extract, preview, rename and download images from .mht and .mhtml web archives as a ZIP. Fully client-side.",
+    "ogDescription": "Pull every image out of .mht / .mhtml web archives, preview them, rename and download as a ZIP. Runs entirely in your browser.",
+    "accent": "#db2777",
+    "accentDark": "#f472b6",
+    "icon": "FolderZip",
+    "badge": "Batch ZIP export",
+    "tags": ["MHTML", "Web Archive", "ZIP", "Images"]
+  }
+]

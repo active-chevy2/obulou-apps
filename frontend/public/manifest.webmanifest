@@ -1,0 +1,26 @@
+{
+  "name": "Obulou Apps",
+  "short_name": "Obulou",
+  "description": "Privacy-first utilities in one installable app: rel=me Checker, TOTP Viewer, MutaQR, LLM Model Inspector, ExtraChivo.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0f17",
+  "theme_color": "#111827",
+  "categories": ["utilities", "productivity", "security"],
+  "icons": [
+    { "src": "/pwa-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "rel=\"me\" Checker", "short_name": "rel=me", "url": "/rel-me-checker" },
+    { "name": "Offline TOTP Viewer", "short_name": "TOTP", "url": "/totp" },
+    { "name": "MutaQR", "short_name": "MutaQR", "url": "/mutaqr" },
+    { "name": "LLM Model Inspector", "short_name": "LLM", "url": "/llm-model-inspector" },
+    { "name": "ExtraChivo", "short_name": "ExtraChivo", "url": "/extrachivo" }
+  ]
+}
